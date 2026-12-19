@@ -19,7 +19,7 @@ const item: Variants = {
 export default function Skills() {
   return (
     <SectionWrapper id="skills">
-      <SectionLabel index="02" label="Skills" />
+      <SectionLabel index="03" label="Skills" />
 
       {/* 3-column grid — one column per category */}
       <div className="grid md:grid-cols-3 gap-0">

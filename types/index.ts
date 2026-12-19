@@ -51,6 +51,21 @@ export interface ExperienceItem {
   location: string;
   period: string;
   bullets: string[];
+  /** Company site; when set, the company name links to it. */
+  url?: string;
+  /** Tech/topic chips shown under the role's bullets. */
+  tags?: string[];
+}
+
+export interface LeadershipItem {
+  org: string;
+  role: string;
+  period: string;
+  bullets: string[];
+  tags: string[];
+  url: string;
+  /** Link text shown under the org name; also auto-linked wherever it appears in a bullet. */
+  linkLabel: string;
 }
 
 export interface SkillGroup {

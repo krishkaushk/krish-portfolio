@@ -3,7 +3,9 @@
 import { useEffect } from "react";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
+import Leadership from "@/components/sections/Leadership";
 import Skills from "@/components/sections/Skills";
+import { SHOW_SKILLS } from "@/data/portfolio";
 
 export default function AboutView() {
   // Link-based hash navigation (e.g. /about#experience from the Home page)
@@ -18,7 +20,8 @@ export default function AboutView() {
     <>
       <About />
       <Experience />
-      <Skills />
+      <Leadership />
+      {SHOW_SKILLS && <Skills />}
     </>
   );
 }

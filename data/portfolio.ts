@@ -1,4 +1,4 @@
-import type { Project, ExperienceItem, SkillGroup, NavLink } from "@/types";
+import type { Project, ExperienceItem, LeadershipItem, SkillGroup, NavLink } from "@/types";
 
 export const PERSONAL_INFO = {
   name: "Krish Zhao Kaushik",
@@ -29,27 +29,77 @@ export const NAV_LINKS: NavLink[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    role: "Web Development and Systems Intern (Part-Time)",
-    company: "HME Medical Distribution LTD.",
+    role: "Software and Web Development Contractor (Part-Time)",
+    company: "HME Medical Distribution Ltd.",
     location: "Vancouver, BC",
-    period: "September 2026 – Present",
+    url: "https://hmebc.com",
+    period: "Sep 2026 – Present",
     bullets: [
-      "Spearheading a full website redesign, modernizing pages and working with design and external vendors as needed.",
-      "Leading deployment of macOS systems company-wide to 130+ employees.",
+      "Implemented a redesign of 330+ WordPress product pages with design and external vendors",
+      "Leading deployment of macOS systems company-wide to 130+ employees",
     ],
+    tags: ["WordPress", "macOS"],
   },
   {
-    role: "Information Technology and Marketing Intern",
-    company: "HME Medical Distribution LTD.",
+    role: "IT and Marketing Intern",
+    company: "HME Medical Distribution Ltd.",
     location: "Vancouver, BC",
-    period: "June 2025 – August 2025" + "\n" + "May 2026 – August 2026",
+    url: "https://hmebc.com",
+    period: "Jun 2025 – Aug 2025" + "\n" + "May 2026 – Aug 2026",
     bullets: [
-      "Built and deployed reporting pipelines using JavaScript and Power Automate, deployed with Azure Functions.",
-      "Maintained and updated 2 company websites, supporting new products and a company rebrand.",
-      "Built a production repo of 65+ custom Node.js functions connected to our CRM System; developed an internal debugging and training web page, mapping the custom functions and 170+ workflow dependencies.",
-      "Configured an internal AI copilot agent for search across 500+ technical service documents.",
-      "Designed and led an internal phishing awareness campaign targeting 130+ employees; configured, deployed, and analyzed data to present actionable recommendations.",
+      "Automated CRM workflows for rentals and orders in Node.js, cutting manual work from 15 to 5 min per job",
+      "Built Azure Functions on the CRM's REST API that email automated reports and update equipment status",
+      "Set up Git and GitHub Actions CI/CD for 70+ CRM functions, adding version history and deploy checks",
+      "Built a website mapping 170+ workflows, with training, testing, and integrated AI debugging",
+      "Automated text extraction from 220+ documents with Python OCR, improving my RAG-based AI copilot",
     ],
+    tags: ["Node.js", "Azure Functions", "REST APIs", "GitHub Actions", "Python", "RAG"],
+  },
+  {
+    role: "Basketball Coach and Referee",
+    company: "Richmond Youth Basketball League",
+    location: "Richmond, BC",
+    period: "Oct 2022 – May 2024",
+    bullets: [
+      "Led practices and refereed games, communicating with players and parents and resolving conflicts under pressure",
+    ],
+  },
+];
+
+export const LEADERSHIP: LeadershipItem[] = [
+  {
+    org: "Team Astra",
+    role: "Software Engineer, Project Aurora",
+    period: "Nov 2026 – Present",
+    bullets: [
+      "Developing a React/FastAPI UAV dashboard with live MAVLink telemetry, maps, and charts",
+    ],
+    tags: ["React", "FastAPI", "MAVLink"],
+    url: "https://www.linkedin.com/company/teamastra",
+    linkLabel: "LinkedIn",
+  },
+  {
+    org: "Management Information Systems Association",
+    role: "Software and Web Development Coordinator",
+    period: "Aug 2026 – Present",
+    bullets: [
+      "Built the ticketing API behind misasfu.com, letting students buy tickets online for a 70-ticket launch",
+      "Designed the PostgreSQL schema and Stripe checkout in Express and TypeScript, hosted on DigitalOcean",
+    ],
+    tags: ["Express", "TypeScript", "PostgreSQL", "Stripe", "DigitalOcean"],
+    url: "https://www.misasfu.com/",
+    linkLabel: "misasfu.com",
+  },
+  {
+    org: "ForGood Initiative",
+    role: "Software Developer",
+    period: "Oct 2026 – Present",
+    bullets: [
+      "Design and build responsive, multi-page websites using React, TypeScript, Vite, and Tailwind CSS",
+    ],
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    url: "https://forgoodinitiative.org/",
+    linkLabel: "forgoodinitiative.org",
   },
 ];
 
@@ -58,8 +108,8 @@ export const PROJECTS: Project[] = [
     id: "internlinked",
     title: "InternLinked",
     description:
-      "A full-stack web app to manage internship applications end-to-end. Handles user auth, structured data storage, and document tracking so you can stop losing track of where you applied.",
-    stack: ["JavaScript", "React", "Supabase", "SQL", "HTML", "CSS"],
+      "A full-stack web app to manage internship applications end-to-end. A Supabase Edge Functions backend merges 6 job sources into one deduplicated feed, cuts 150+ postings to the top 25, and has an LLM score each one.",
+    stack: ["JavaScript", "TypeScript", "React", "Supabase", "PostgreSQL", "HTML", "CSS"],
     githubUrl: "https://github.com/krishkaushk/InternLinked",
     demoUrl: "https://devpost.com/software/internlinked",
     accentColor: "#3F6659",
@@ -71,7 +121,7 @@ export const PROJECTS: Project[] = [
     story: {
       subtitle: "A gamified home base for my internship and co-op hunt - helps to track my applications and files plus finds jobs based on my skills and resume.",
       role: "Team project: SystemsHacks 2026 (XHacks)",
-      timeline: "React + Vite frontend, Supabase/SQL backend",
+      timeline: "React + Vite frontend, Supabase (PostgreSQL) + Edge Functions backend",
       blocks: [
         {
           type: "text",
@@ -84,7 +134,8 @@ export const PROJECTS: Project[] = [
           heading: "One dashboard",
           body:
             "The Dashboard tracks applications and interviews and turns every logged action into XP toward a level and a streak, so progress on a slow, discouraging process is at least visible.\n\n" +
-            "Job Matches runs my resume against live postings and ranks them by a profile-match percentage. Instead of manually scanning boards, I get a shortlist of what's actually worth applying to.",
+            "Job Matches runs my resume against live postings and ranks them by a profile-match percentage. Instead of manually scanning boards, I get a shortlist of what's actually worth applying to.\n\n" +
+            "Behind it, a Supabase Edge Functions backend pulls from 6 job sources and merges them into one feed with no duplicates. Matching cuts 150+ postings down to the top 25, then an LLM scores each one against my profile.",
         },
         {
           type: "image",
@@ -188,8 +239,8 @@ export const PROJECTS: Project[] = [
     title: "Meowmino's Delivery",
     description:
       "A top-down 2D pizza delivery game built in Java with LibGDX for a 5-person team project — deliver the pizza to the president before the time runs out while dodging police and puddles.",
-    stack: ["Java", "LibGDX", "Maven", "LaTeX"],
-    githubUrl: "https://github.sfu.ca/jminns/Spring2026Team15",
+    stack: ["Java", "LibGDX", "Maven", "JUnit", "Mockito", "LaTeX"],
+    githubUrl: "https://github.com/krishkaushk/meowminos-delivery",
     demoUrl: "https://www.youtube.com/watch?v=gFfb3DsHz78",
     accentColor: "#E0A526",
     spotlight: true,
@@ -227,7 +278,8 @@ export const PROJECTS: Project[] = [
             "Our team split into three areas: design/animation, characters/assets, and game mechanics. I worked mainly on game mechanics and character movement and interaction. The delivery systems alongside player and enemy interactions were my main focus.\n\n" +
             "Deliveries work through an observer relationship: each house tracks its own order state, and a DeliveryNotification listens for changes so the prompt over a house updates the moment it's ready to be delivered to.\n\n" + 
             "Police enemies run their own state machine (NONE, ALERTED, CHASING) so they only give chase once they've actually noticed you. They also cause respawn on catch and subract time and points (fish).\n\n" + 
-            "Puddle enemies behave as an entirely separate enemy type that slows you down and loses you points rather than making you respawn.",
+            "Puddle enemies behave as an entirely separate enemy type that slows you down and loses you points rather than making you respawn.\n\n" +
+            "I also co-built a suite of 500+ automated tests in JUnit and Mockito, which caught 2 bugs before they shipped.",
         },
         {
           type: "text",
@@ -240,7 +292,7 @@ export const PROJECTS: Project[] = [
           type: "callout",
           label: "Recognition",
           body:
-            "Out of the class, Meowmino's Delivery placed 2nd Best Game and 1st Best Presentation.",
+            "Out of 26 teams, Meowmino's Delivery placed 2nd Best Game and Best Presentation.",
         },
       ],
     },
@@ -362,17 +414,28 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** The Skills section is hidden for now; flip to true to show it on the About page. */
+export const SHOW_SKILLS = false;
+
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Languages",
-    skills: ["JavaScript", "TypeScript", "Python", "Java", "C", "C++", "SQL"],
+    skills: ["JavaScript", "TypeScript", "Python", "Java", "C", "C++", "SQL", "Swift", "HTML", "CSS", "PowerShell"],
   },
   {
     category: "Frameworks & Tools",
-    skills: ["React", "Next.js", "Node.js", "Supabase", "Azure", "Power Automate", "Microsoft 365"],
+    skills: [
+      "React", "Next.js", "Node.js", "Express", "Flask", "SwiftUI", "Tailwind CSS", "Vite", "JUnit",
+      "Supabase", "PostgreSQL", "Firebase", "TiDB", "Azure", "DigitalOcean", "Vercel", "Docker",
+      "Stripe API", "Power Automate", "Microsoft 365",
+    ],
   },
   {
     category: "Dev Tools",
-    skills: ["Git", "VS Code", "Figma", "npm", "yarn", "Bash", "Linux", "MATLAB"],
+    skills: [
+      "Git", "GitHub Actions", "CI/CD", "VS Code", "Figma", "npm", "yarn", "Bash", "Linux", "MATLAB", "Maven",
+      "REST APIs", "Webhooks", "Claude Code", "Codex", "MCP", "RAG", "Machine Learning",
+      "Unit Testing", "Code Review", "Scrum", "Agile", "OOP",
+    ],
   },
 ];
