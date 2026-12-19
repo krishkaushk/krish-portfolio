@@ -38,7 +38,6 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Implemented a redesign of 330+ WordPress product pages with design and external vendors",
       "Leading deployment of macOS systems company-wide to 130+ employees",
     ],
-    tags: ["WordPress", "macOS"],
   },
   {
     role: "IT and Marketing Intern",
@@ -53,7 +52,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Built a website mapping 170+ workflows, with training, testing, and integrated AI debugging",
       "Automated text extraction from 220+ documents with Python OCR, improving my RAG-based AI copilot",
     ],
-    tags: ["Node.js", "Azure Functions", "REST APIs", "GitHub Actions", "Python", "RAG"],
+    tags: ["JavaScript", "Node.js", "Python", "Azure Functions", "REST APIs", "GitHub Actions", "CI/CD", "RAG"],
   },
   {
     role: "Basketball Coach and Referee",
@@ -74,7 +73,7 @@ export const LEADERSHIP: LeadershipItem[] = [
     bullets: [
       "Developing a React/FastAPI UAV dashboard with live MAVLink telemetry, maps, and charts",
     ],
-    tags: ["React", "FastAPI", "MAVLink"],
+    tags: ["MAVLink", "Python", "TypeScript", "React", "FastAPI", "Networking"],
     url: "https://www.linkedin.com/company/teamastra",
     linkLabel: "LinkedIn",
   },
@@ -86,7 +85,7 @@ export const LEADERSHIP: LeadershipItem[] = [
       "Built the ticketing API behind misasfu.com, letting students buy tickets online for a 70-ticket launch",
       "Designed the PostgreSQL schema and Stripe checkout in Express and TypeScript, hosted on DigitalOcean",
     ],
-    tags: ["Express", "TypeScript", "PostgreSQL", "Stripe", "DigitalOcean"],
+    tags: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Stripe", "Docker", "DigitalOcean"],
     url: "https://www.misasfu.com/",
     linkLabel: "misasfu.com",
   },
