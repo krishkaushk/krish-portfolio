@@ -35,7 +35,8 @@ export default function HomeView() {
         </p>
       </section>
 
-      <ProjectCluster />
+      <ProjectCluster category="personal" label="Personal projects" className="pt-12 pb-2" />
+      <ProjectCluster category="professional" label="Professional projects" className="pt-2 pb-24" />
     </>
   );
 }

@@ -1,18 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import AlbumCard from "./AlbumCard";
 import ProjectDetailScreen from "@/components/ui/ProjectDetailScreen";
 import { PROJECTS } from "@/data/portfolio";
 
-export default function ProjectCluster() {
+interface ProjectClusterProps {
+  category: "personal" | "professional";
+  label: string;
+  /** Spacing around the row; the last row on the page needs more room below. */
+  className?: string;
+}
+
+export default function ProjectCluster({ category, label, className = "pt-8 pb-4" }: ProjectClusterProps) {
   const [openId, setOpenId] = useState<string | null>(null);
-  const visibleProjects = PROJECTS.filter((p) => !p.hidden);
+  const visibleProjects = PROJECTS.filter(
+    (p) => !p.hidden && (p.category ?? "personal") === category
+  );
   const activeProject = visibleProjects.find((p) => p.id === openId);
 
+  // Deep link from the About page: /?project=<id> opens that project's detail
+  // screen. Each row only opens ids from its own category, so exactly one
+  // row responds. Read from window (not useSearchParams) to keep the home
+  // page statically rendered without a Suspense boundary.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("project");
+    if (id && visibleProjects.some((p) => p.id === id)) setOpenId(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const close = () => {
+    setOpenId(null);
+    // Drop ?project= so a refresh or Back doesn't reopen the screen.
+    if (window.location.search.includes("project=")) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  };
+
   return (
-    <div className="relative pt-16 pb-24">
+    <div className={`relative ${className}`}>
+      <div className="px-6 max-w-5xl mx-auto w-full">
+        <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-highlight">{label}</p>
+      </div>
+
       {/*
         Mobile: a static 2-column grid (no scrolling) — a lone last card in
         an odd-length list spans both columns so it sits centered instead of
@@ -37,7 +68,7 @@ export default function ProjectCluster() {
 
       <AnimatePresence>
         {activeProject && (
-          <ProjectDetailScreen project={activeProject} onClose={() => setOpenId(null)} />
+          <ProjectDetailScreen project={activeProject} onClose={close} />
         )}
       </AnimatePresence>
     </div>
