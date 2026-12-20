@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, MotionConfig } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import type { Project } from "@/types";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -14,6 +15,9 @@ interface ProjectDetailScreenProps {
   project: Project;
   onClose: () => void;
 }
+
+const linkButton =
+  "inline-flex items-center gap-1.5 font-mono text-xs text-text-secondary hover:text-text-primary transition-colors duration-200 border border-border hover:border-text-secondary px-3 py-1.5 rounded-sm";
 
 function demoLinkLabel(url: string): string {
   try {
@@ -194,10 +198,22 @@ export default function ProjectDetailScreen({ project, onClose }: ProjectDetailS
             <p className="font-inter text-text-secondary text-sm leading-relaxed mb-3 max-w-xl">
               {story.subtitle}
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-text-secondary mb-6">
-              <span>{story.role}</span>
-              <span>{story.timeline}</span>
-            </div>
+            {(story.role || story.timeline) && (
+              <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-text-secondary mb-6">
+                {story.role && <span>{story.role}</span>}
+                {story.timeline && <span>{story.timeline}</span>}
+              </div>
+            )}
+            {project.aboutLink && (
+              <Link
+                href={project.aboutLink.href}
+                className="inline-flex items-center gap-1.5 mb-6 px-3 py-1.5 rounded-sm border border-highlight font-mono text-xs text-highlight hover:opacity-75 transition-opacity duration-200"
+                style={{ background: "var(--bg-secondary)" }}
+              >
+                {project.aboutLink.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </>
         ) : (
           <p className="font-inter text-text-secondary text-sm leading-relaxed mb-6 max-w-xl">
@@ -320,28 +336,40 @@ export default function ProjectDetailScreen({ project, onClose }: ProjectDetailS
           </div>
         )}
 
-        <div className="flex gap-3 pt-6 border-t border-border">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-text-secondary hover:text-text-primary transition-colors duration-200 border border-border hover:border-text-secondary px-3 py-1.5 rounded-sm"
-            style={{ background: "var(--bg-secondary)" }}
-          >
-            <GithubIcon /> GitHub
-          </a>
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-text-secondary hover:text-text-primary transition-colors duration-200 border border-border hover:border-text-secondary px-3 py-1.5 rounded-sm"
-              style={{ background: "var(--bg-secondary)" }}
-            >
-              <ExternalIcon /> {demoLinkLabel(project.demoUrl)}
-            </a>
-          )}
-        </div>
+        {(project.githubUrl || project.privateRepo || project.demoUrl) && (
+          <div className="flex flex-wrap gap-3 pt-6 border-t border-border">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkButton}
+                style={{ background: "var(--bg-secondary)" }}
+              >
+                <GithubIcon /> GitHub
+              </a>
+            )}
+            {!project.githubUrl && project.privateRepo && (
+              <span
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-text-secondary border border-dashed border-border px-3 py-1.5 rounded-sm"
+                title="The code for this project is private"
+              >
+                <GithubIcon /> Private repo
+              </span>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkButton}
+                style={{ background: "var(--bg-secondary)" }}
+              >
+                <ExternalIcon /> {project.demoLabel ?? demoLinkLabel(project.demoUrl)}
+              </a>
+            )}
+          </div>
+        )}
         </div>
       </motion.div>
     </div>,

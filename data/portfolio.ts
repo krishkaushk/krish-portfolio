@@ -31,6 +31,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     role: "Software and Web Development Contractor (Part-Time)",
     company: "HME Medical Distribution Ltd.",
+    anchor: "hme",
     location: "Vancouver, BC",
     url: "https://hmebc.com",
     period: "Sep 2026 – Present",
@@ -53,6 +54,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Automated text extraction from 220+ documents with Python OCR, improving my RAG-based AI copilot",
     ],
     tags: ["JavaScript", "Node.js", "Python", "Azure Functions", "REST APIs", "GitHub Actions", "CI/CD", "RAG"],
+    project: { id: "hme-automation-hub", title: "HME Automation Hub" },
   },
   {
     role: "Basketball Coach and Referee",
@@ -76,6 +78,8 @@ export const LEADERSHIP: LeadershipItem[] = [
     tags: ["MAVLink", "Python", "TypeScript", "React", "FastAPI", "Networking"],
     url: "https://www.linkedin.com/company/teamastra",
     linkLabel: "LinkedIn",
+    anchor: "team-astra",
+    project: { id: "aurora-ground-station", title: "Aurora Ground Station" },
   },
   {
     org: "Management Information Systems Association",
@@ -88,6 +92,8 @@ export const LEADERSHIP: LeadershipItem[] = [
     tags: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Stripe", "Docker", "DigitalOcean"],
     url: "https://www.misasfu.com/",
     linkLabel: "misasfu.com",
+    anchor: "misa",
+    project: { id: "misa-ticketing", title: "MISA Ticketing" },
   },
   {
     org: "ForGood Initiative",
@@ -99,6 +105,7 @@ export const LEADERSHIP: LeadershipItem[] = [
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     url: "https://forgoodinitiative.org/",
     linkLabel: "forgoodinitiative.org",
+    anchor: "forgood",
   },
 ];
 
@@ -387,6 +394,152 @@ export const PROJECTS: Project[] = [
           type: "video",
           src: "/assets/projects/scrubs/installer.mp4",
           caption: "Installing Scrubs with the setup wizard.",
+        },
+      ],
+    },
+  },
+  {
+    id: "misa-ticketing",
+    title: "MISA Ticketing",
+    category: "professional",
+    description:
+      "The ticketing system behind misasfu.com. Students pick a ticket, pay through Stripe, and get a QR ticket by email that execs scan at the door. I led the Express and TypeScript API on PostgreSQL.",
+    stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Stripe", "Docker", "DigitalOcean"],
+    privateRepo: true,
+    demoUrl: "https://www.misasfu.com/",
+    demoLabel: "misasfu.com",
+    aboutLink: { href: "/about#misa", label: "MISA in Leadership" },
+    accentColor: "#252C9E",
+    spotlight: true,
+    images: [],
+    story: {
+      subtitle:
+        "MISA's own event ticketing: students buy tickets online, get a QR ticket in their inbox, and get scanned in at the door.",
+      blocks: [
+        {
+          type: "text",
+          body:
+            "MISA is SFU's Management Information Systems Association. I built the club's ticketing portal, which launched with 70 event tickets.",
+        },
+        {
+          type: "text",
+          heading: "How a purchase works",
+          body:
+            "A student picks a ticket tier (regular, early bird, or a group bundle) and enters their details. The API calculates the price on the server and sends the student to Stripe Checkout to pay.\n\n" +
+            "When Stripe confirms the payment through a signed webhook, the API records the order in PostgreSQL, issues the tickets, and emails (using Resend) each attendee a QR code with an add-to-calendar link. If an email fails to send, it's retried automatically.",
+        },
+        {
+          type: "text",
+          heading: "Group tickets",
+          body:
+            "When one person buys a group bundle, each teammate gets their own claim link. They accept the terms through it and receive a ticket in their own name.",
+        },
+        {
+          type: "text",
+          heading: "At the door",
+          body:
+            "Execs check people in by scanning QR codes with their phones. Instead of staff accounts, each event gets its own scanner link, so there are no passwords to share or accounts to clean up afterwards. The link only works for that one event and expires when it ends, which keeps check-in simple for execs and secure for the event. Each ticket can only be checked in once, even if two execs scan it at the same moment.",
+        },
+        {
+          type: "text",
+          heading: "Hosting and testing",
+          body:
+            "The API and the ticketing frontend run on a DigitalOcean droplet behind Caddy, which handles HTTPS. The database and the API's port aren't reachable from the internet, and 10 SQL migrations track every change to the schema. Payments go through Stripe in live mode. The API has 121 unit tests covering pricing, tokens, QR codes, emails, check-in, and scanner links.",
+        },
+      ],
+    },
+  },
+  {
+    id: "aurora-ground-station",
+    title: "Aurora Ground Station",
+    category: "professional",
+    description:
+      "The ground station dashboard for Team Astra's UAV. Telemetry streams from the aircraft over MAVLink into a Python and FastAPI backend, then out to a React dashboard over WebSockets.",
+    stack: ["Python", "FastAPI", "MAVLink", "WebSockets", "TypeScript", "React"],
+    githubUrl: "https://github.com/LucaMezzacapo/Project-Aurora",
+    demoUrl: "https://www.linkedin.com/company/teamastra",
+    demoLabel: "Team Astra",
+    aboutLink: { href: "/about#team-astra", label: "Team Astra in Leadership" },
+    accentColor: "#5B8FC9",
+    spotlight: true,
+    images: [],
+    coverImage: "/assets/projects/team-astra/logo.png",
+    coverAlt: "Team Astra logo",
+    bannerImage: "/assets/projects/team-astra/flight.png",
+    bannerAlt: "Team Astra's fixed-wing UAV flying against a sunset sky",
+    story: {
+      subtitle:
+        "Project Aurora's ground station: the live dashboard the team watches while the aircraft is in the air, showing where it is, how it's flying, and what else is in the sky around it.",
+      blocks: [
+        {
+          type: "text",
+          body:
+            "Team Astra is a student team building autonomous aircraft. Project Aurora is our current build, and the software side of it is the ground station.\n\n" +
+            "The aircraft's flight controller speaks MAVLink. A Python backend reads that stream, decodes it into a typed telemetry packet, and serves it through FastAPI over WebSockets once a second. The React dashboard turns it into GPS and navigation panels, altitude and battery charts, and a live map. When there's no flight to test with, a simulator flies a 400 m circuit and feeds the same pipeline.",
+        },
+        {
+          type: "image",
+          src: "/assets/projects/team-astra/drone.png",
+          alt: "Team Astra members working on a hexacopter drone next to a laptop",
+        },
+        {
+          type: "text",
+          heading: "What I worked on",
+          body:
+            "The dashboard is a team effort. My main piece is airspace awareness. During a mission, we'll be sent a live feed of the other aircraft in the airspace, each with a keep-out zone our aircraft has to stay out of.\n\n" +
+            "That feed won't be available to us until closer to flying, so I built a simulator that produces the same kind of data: the position and altitude of each aircraft, streamed once a second over WebSockets. It can run scripted scenarios or seeded random traffic, so the team can replay the exact same mission while testing.\n\n" +
+            "In the backend, a monitor checks our position against every keep-out zone each second. It counts each entry once, keeps its state through dropouts, and pauses whenever either feed goes stale. On the dashboard, an Airspace Traffic panel and map overlay show each aircraft turning cyan, amber or red as we get closer.\n\n" +
+            "We don't know the real feed's exact format yet, so everything that depends on it lives in two backend files. When the mission data arrives, only those files change, and the zone logic and dashboard stay the same. The feature also stays off unless it's switched on, so the rest of the team's work runs exactly as before.",
+        },
+        {
+          type: "callout",
+          label: "Testing",
+          body:
+            "About 550 lines of Python and JavaScript tests cover the zone geometry, entry counting, dropouts, and the mock server, so the logic is trusted before it ever sees a real flight.",
+        },
+      ],
+    },
+  },
+  {
+    id: "hme-automation-hub",
+    title: "HME Automation Hub",
+    category: "professional",
+    description:
+      "Version control, CI/CD, and a hosted docs and testing site for the 70+ custom functions and 170+ workflows that run HME's field-service CRM.",
+    stack: ["JavaScript", "Node.js", "GitHub Actions", "Azure Static Web Apps", "Azure Functions", "REST APIs"],
+    privateRepo: true,
+    aboutLink: { href: "/about#hme", label: "HME in Experience" },
+    accentColor: "#D9762B",
+    spotlight: true,
+    images: [],
+    story: {
+      subtitle:
+        "A central home for HME's CRM automations: a Git repository and deploy pipeline for the code, and an internal site where staff learn how the automations work and IT can test changes safely.",
+      blocks: [
+        {
+          type: "text",
+          body:
+            "HME runs rentals, orders, deliveries, and invoicing through Zuper, a field-service CRM. Much of the day-to-day work is handled by 70+ custom functions and 170+ workflows inside it. For example, when a rental invoice is paid, the build job is created automatically.\n\n" +
+            "As the number of automations grew, it got harder to track changes to the code and to help staff understand what happens automatically after they take an action. I built this project to handle both.",
+        },
+        {
+          type: "text",
+          heading: "Version control and deploys",
+          body:
+            "I moved every function into a Git repository with a GitHub Actions pipeline. Each push validates the code, checks that secrets come from environment variables, and deploys only the functions that changed. Before deploying, the pipeline compares the live code in Zuper with the last version it deployed, so an edit made directly in Zuper is never overwritten by accident.",
+        },
+        {
+          type: "text",
+          heading: "Training staff",
+          body:
+            "The internal site, hosted on Azure Static Web Apps behind company sign-in, is where staff learn how the automations fit into their work. The Pipelines view walks through each business process step by step, such as a rental from the invoice to the pickup job, and marks which steps a person does in Zuper and which happen automatically. Training Guides cover common tasks with written steps, screenshots, and video.\n\n" +
+            "The goal is for staff to know what the system will do after they act, so they don't repeat a step that's already automated or miss one that isn't. New staff can learn a process from the site instead of needing someone to walk them through it.",
+        },
+        {
+          type: "text",
+          heading: "Tools for IT",
+          body:
+            "For the IT team, a Network view draws every function and workflow as a graph of how they trigger each other, with each one linked to its documentation. A Function Testing tab runs a function against a real record before it's deployed. In Simulate mode it reads the real data but holds back every write and shows what would have been sent. Live mode sends the writes after you confirm the record ID, which lets IT fix a single job without changing the function for everyone. An Ask Claude button sends a broken automation's context to an AI assistant to help debug it.",
         },
       ],
     },

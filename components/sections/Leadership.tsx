@@ -40,6 +40,7 @@ export default function Leadership() {
         {LEADERSHIP.map((item, i) => (
           <ResumeRow
             key={item.org}
+            id={item.anchor}
             index={i}
             name={item.org}
             meta={
@@ -59,6 +60,7 @@ export default function Leadership() {
                 period: item.period,
                 bullets: item.bullets.map((b) => linkify(b, item)),
                 tags: item.tags,
+                project: item.project,
               },
             ]}
           />

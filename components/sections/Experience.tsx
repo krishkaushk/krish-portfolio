@@ -10,6 +10,7 @@ interface CompanyGroup {
   company: string;
   location: string;
   url?: string;
+  anchor?: string;
   roles: ExperienceItem[];
 }
 
@@ -24,7 +25,7 @@ function groupByCompany(items: ExperienceItem[]): CompanyGroup[] {
     if (last && last.company === item.company) {
       last.roles.push(item);
     } else {
-      groups.push({ company: item.company, location: item.location, url: item.url, roles: [item] });
+      groups.push({ company: item.company, location: item.location, url: item.url, anchor: item.anchor, roles: [item] });
     }
   }
   return groups;
@@ -41,6 +42,7 @@ export default function Experience() {
         {groups.map((group, i) => (
           <ResumeRow
             key={group.company}
+            id={group.anchor}
             index={i}
             name={group.company}
             url={group.url}
