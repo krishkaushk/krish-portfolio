@@ -101,16 +101,16 @@ export default function Intro({ onComplete }: IntroProps) {
             ))}
           </motion.div>
 
-          {/* Loading bar */}
+          {/* Loading bar — eases in (cubic), so it starts slow and picks up speed */}
           <div
             className="relative z-10"
-            style={{ width: 220, height: 2, background: trackColor, borderRadius: 1 }}
+            style={{ width: 220, height: 3, background: trackColor, borderRadius: 999 }}
           >
             <motion.div
-              style={{ height: "100%", background: "#C5975C", borderRadius: 1 }}
+              style={{ height: "100%", background: "#C5975C", borderRadius: 999 }}
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
-              transition={{ duration: 1.4, ease: "linear", delay: 0.1 }}
+              transition={{ duration: 1.4, ease: [0.32, 0, 0.67, 0], delay: 0.1 }}
             />
           </div>
         </>

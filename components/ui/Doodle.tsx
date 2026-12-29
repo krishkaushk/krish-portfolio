@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-type DoodleVariant = "arrow" | "circle" | "underline" | "star";
+type DoodleVariant = "arrow" | "circle" | "underline" | "underlineArrow" | "star";
 
 interface DoodleProps {
   variant: DoodleVariant;
@@ -15,6 +15,8 @@ const PATHS: Record<DoodleVariant, string> = {
   arrow: "M4 28 C 20 4, 40 4, 54 20 M 42 14 L 54 20 L 46 30",
   circle: "M 30 6 C 46 6 54 16 52 28 C 50 42 34 48 20 42 C 6 36 6 18 18 10 C 22 7 26 6 30 6",
   underline: "M4 10 C 30 2, 60 2, 92 10",
+  // Same curve, finished with an open arrowhead angled along its end direction.
+  underlineArrow: "M4 10 C 30 2, 60 2, 92 10 M 87.4 4.7 L 92 10 L 85.5 12.5",
   star: "M20 2 L24 16 L38 16 L27 25 L31 39 L20 30 L9 39 L13 25 L2 16 L16 16 Z",
 };
 
@@ -22,6 +24,7 @@ const VIEWBOX: Record<DoodleVariant, string> = {
   arrow: "0 0 60 34",
   circle: "0 0 60 50",
   underline: "0 0 96 14",
+  underlineArrow: "0 0 96 14",
   star: "0 0 40 40",
 };
 
