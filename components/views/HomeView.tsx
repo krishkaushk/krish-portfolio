@@ -19,7 +19,7 @@ export default function HomeView() {
               parts={[{ text: "my " }, { text: "projects", emphasis: true }]}
               className="text-2xl md:text-3xl text-text-primary"
             />
-            <Doodle variant="underline" width={70} height={16} className="hidden md:block mt-2" />
+            <Doodle variant="underlineArrow" width={70} height={16} className="hidden md:block mt-2" />
           </div>
 
           <Link
